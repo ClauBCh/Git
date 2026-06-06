@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+ No Rentable       0.93      0.77      0.84       387
+    Rentable       0.95      0.99      0.97      1612
+
+    accuracy                           0.94      1999
+   macro avg       0.94      0.88      0.90      1999
+weighted avg       0.94      0.94      0.94      1999
