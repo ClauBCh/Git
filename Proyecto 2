@@ -1,0 +1,153 @@
+# Proyecto 2: Análisis Inicial y Selección de Problema
+
+## Descripción
+
+Este proyecto realiza un Análisis Exploratorio de Datos (EDA) inicial sobre cuatro conjuntos de datos del ciclo electoral chileno 2024, con el objetivo de diagnosticar sus características, identificar desafíos analíticos y seleccionar una problemática específica de Machine Learning para abordar en profundidad.
+
+Todos los datasets provienen del Servicio Electoral de Chile (SERVEL) y corresponden a las elecciones de octubre-noviembre 2024 — las primeras bajo voto obligatorio desde 2012. El proyecto tiene relevancia tanto académica como profesional, con aplicaciones directas en inteligencia política, comunicaciones estratégicas y análisis de campañas.
+
+---
+
+## Conjuntos de Datos Analizados
+
+### Dataset 1 — Elección de Alcaldes 2024 ⭐ SELECCIONADO
+- **Fuente:** SERVEL — [servel.cl](https://www.servel.cl)
+- **Tamaño:** 2.268 filas × 13 columnas
+- **Cobertura:** 346 comunas, 16 regiones
+- **Tipo de problema:** Clasificación multiclase
+- **Target:** Coalición ganadora por comuna (Derecha / Izquierda / Independientes)
+- **Hallazgo clave:** Derecha gana más comunas (130) pero Izquierda obtiene más votos totales (2.071.133 vs 2.012.672)
+
+### Dataset 2 — Elección de Concejales 2024
+- **Fuente:** SERVEL — [servel.cl](https://www.servel.cl)
+- **Tamaño:** 14.559 filas × 15 columnas
+- **Cobertura:** 346 comunas, 16 regiones
+- **Tipo de problema:** Clusterización
+- **Hallazgo clave:** Independientes dominan con 75.8% de los electos — contrasta radicalmente con alcaldes
+
+### Dataset 3 — Gobernadores Regionales Segunda Vuelta 2024
+- **Fuente:** SERVEL — [servel.cl](https://www.servel.cl)
+- **Tamaño:** 1.140 filas × 14 columnas
+- **Cobertura:** 285 comunas, 11 regiones con segunda vuelta
+- **Tipo de problema:** Clasificación binaria
+- **Hallazgo clave:** Solo 2 coaliciones en segunda vuelta — Izquierda ganó en primera vuelta en 5 regiones
+
+### Dataset 4 — Consejeros Regionales 2024
+- **Fuente:** SERVEL — [servel.cl](https://www.servel.cl)
+- **Tamaño:** 14.966 filas × 15 columnas
+- **Cobertura:** 346 comunas, 16 regiones
+- **Tipo de problema:** Clusterización
+- **Hallazgo clave:** Desbalance más extremo de los 4 datasets — Independientes con 78.4%
+
+---
+
+## Resumen del EDA Inicial
+
+### Hallazgo Transversal — Patrón Electoral Chile 2024
+
+| Cargo | Coalición dominante | % | Naturaleza del voto |
+|-------|--------------------|----|---------------------|
+| Alcaldes | Derecha | 37.6% | Coalición equilibrada |
+| Gobernadores 2V | Independientes | 60.7% | Mixto |
+| Concejales | Independientes | 75.8% | Local/independiente |
+| Consejeros | Independientes | 78.4% | Local/independiente |
+
+**Conclusión:** La ciudadanía chilena diferencia su voto según el cargo — vota coalición para liderazgos ejecutivos y vota candidato local para representación territorial.
+
+### Comparativa de Outliers
+
+| Dataset | Outliers Votos | CV |
+|---------|---------------|-----|
+| Alcaldes | 9.52% | 218% |
+| Concejales | 12.14% | 229% |
+| Gobernadores | 12.81% | 200% |
+| Consejeros | 12.14% | 274% |
+
+---
+
+## Problema Seleccionado
+
+### Predicción de Coalición Ganadora — Elecciones Municipales Chile 2024
+
+**Dataset:** Elección de Alcaldes 2024 — SERVEL
+**Tipo de problema:** Clasificación multiclase supervisada
+**Variable objetivo:** Coalición del alcalde electo por comuna
+(Derecha / Izquierda / Independientes)
+
+### Justificación
+
+1. **Target limpio y natural:** Un alcalde electo por cada una de las 346 comunas — sin ambigüedad en la variable objetivo
+
+2. **Balance adecuado:** Derecha (37.6%), Izquierda (32.1%), Independientes (30.1%) — las 3 clases principales están relativamente balanceadas
+
+3. **Datos reales y únicos:** Primera elección municipal bajo voto obligatorio desde 2012 — datos inéditos e irrepetibles
+
+4. **Aplicación profesional directa:** Inteligencia política, diseño de campañas territoriales, segmentación de electores y análisis de tendencias electorales
+
+5. **Compatibilidad técnica:** Variables categóricas (región, partido) y numéricas (votos, % blancos/nulos) — ideal para ColumnTransformer + Pipeline con Decision Tree, Random Forest y XGBoost
+
+### Objetivos Específicos
+
+- Predecir la coalición ganadora en cada comuna usando variables electorales y territoriales
+- Identificar qué variables son más predictivas del resultado comunal (SHAP)
+- Comparar Decision Tree, Random Forest, XGBoost y LightGBM
+- Optimizar hiperparámetros con GridSearchCV, RandomizedSearchCV y Optuna
+- Métrica principal: F1-macro (por clases desbalanceadas)
+
+---
+
+## Estructura del Repositorio
+
+```
+/Proyecto2
+├── /datasets
+│   ├── 2024_10_Alcaldes_Datos_Eleccion.xlsx
+│   ├── 2024_10_Concejales_DatosEleccion.xlsx
+│   ├── 2024_11_GobernadoresRegionales_2V_Datos_Eleccion.xlsx
+│   └── 2024_10_ConsejerosRegionales_DatosEleccion.xlsx
+├── /EDA
+│   ├── EDA_Alcaldes2024.ipynb
+│   ├── EDA_Concejales2024.ipynb
+│   ├── EDA_Gobernadores2024.ipynb
+│   └── EDA_ConsejerosRegionales2024.ipynb
+├── /selected_dataset
+│   ├── 2024_10_Alcaldes_Datos_Eleccion.xlsx
+│   └── EDA_Alcaldes2024_Selected.ipynb
+└── README.md
+```
+
+---
+
+## Instrucciones para Ejecutar
+
+1. Clonar el repositorio:
+```bash
+git clone https://github.com/ClauBCh/Proyecto2.git
+cd Proyecto2
+```
+
+2. Instalar dependencias:
+```bash
+pip install pandas numpy matplotlib seaborn openpyxl scikit-learn
+```
+
+3. Abrir los notebooks en Google Colab:
+   - Subir los archivos xlsx a Google Drive
+   - Ejecutar los notebooks en orden desde `/EDA`
+   - El notebook seleccionado está en `/selected_dataset`
+
+4. Nota: Los archivos xlsx se leen directamente con `pd.read_excel()` — no requieren conversión a CSV
+
+---
+
+## Autores
+
+**Claudia Barahona Chang**
+Fundadora y Directora — C&C Comunicaciones Estratégicas SpA
+Estudiante de Ciencia de Datos — Skillnest / SONDA
+
+---
+
+## Licencia
+
+MIT License — Datos electorales de uso público según normativa SERVEL.
