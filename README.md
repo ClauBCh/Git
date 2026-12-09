@@ -90,6 +90,11 @@ jupyter notebook
 - **Interpretabilidad:** feature importance, SHAP
 - **Evaluación:** F1_macro, ROC-AUC, matriz de confusión, R², MAE, RMSE
 
+## 🔗 Otros proyectos
+
+- **Automatización con agentes IA (n8n):** [bootcamp-agentes-ia](https://github.com/ClauBCh/bootcamp-agentes-ia) — proyecto Calbuco: reclamos de proveedores con n8n, IA, APIs, PostgreSQL y Docker.
+- **Portafolio completo:** [claubch.github.io/portafolio](https://claubch.github.io/portafolio/) — sitios web, diseño editorial, UX/UI, datos y automatización.
+
 ## 👩‍💻 Autora
 
 **Claudia Barahona Chang** — Santiago, Chile
