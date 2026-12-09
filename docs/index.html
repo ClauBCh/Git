@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudia Barahona Chang — Portafolio de Ciencia de Datos</title>
+<meta name="claude:search" content="Sitio de portafolio de ciencia de datos de una publicista chilena. Muestra proyectos de machine learning con gráficos, métricas y enlaces a notebooks en GitHub y Colab, una sección sobre ella y un llamado a contacto. Estilo editorial con fondo crema y acentos coral.">
+<meta name="description" content="Portafolio de ciencia de datos y machine learning de Claudia Barahona Chang: comunicación basada en datos, clasificación, regresión y análisis electoral de Chile.">
+<meta property="og:title" content="Claudia Barahona Chang — Comunicación basada en datos">
+<meta property="og:description" content="Proyectos de ciencia de datos y machine learning: retail, elecciones Chile 2024, crédito, salud, vivienda.">
+<meta property="og:image" content="img/retail_roc.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16202e; --ink-2:#3b4757; --muted:#6b7684; --paper:#f6f3ec; --card:#ffffff;
+    --line:#e3ddd1; --accent:#d9502b; --accent-soft:#fbe6dd; --blue:#1f4e79; --blue-soft:#e3edf6;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(246,243,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-family:Fraunces,serif;font-weight:700;font-size:19px;text-decoration:none}
+  .brand span{color:var(--accent)}
+  nav ul{display:flex;gap:26px;list-style:none;font-size:15px}
+  nav ul a{text-decoration:none;color:var(--ink-2)}
+  nav ul a:hover{color:var(--accent)}
+
+  /* hero */
+  header.hero{padding:88px 0 64px}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+  .hero h1{font-size:clamp(40px,6vw,68px);max-width:880px}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero p.lead{font-size:20px;color:var(--ink-2);max-width:720px;margin-top:22px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);transition:.15s}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat{padding:26px 8px;text-align:left}
+  .stat + .stat{border-left:1px solid var(--line);padding-left:24px}
+  .stat b{display:block;font-family:Fraunces,serif;font-size:40px;font-weight:600;line-height:1}
+  .stat span{font-size:14px;color:var(--muted)}
+
+  section{padding:72px 0}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+  .section-head h2{font-size:clamp(30px,4vw,42px)}
+  .section-head p{color:var(--muted);max-width:480px}
+
+  /* featured */
+  .feature{display:grid;grid-template-columns:1.05fr 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:28px}
+  .feature .img{background:#fff;display:flex;align-items:center;justify-content:center;padding:22px;border-right:1px solid var(--line)}
+  .feature .img img{width:100%;height:auto;max-height:380px;object-fit:contain}
+  .feature .body{padding:36px}
+  .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:6px}
+  .tag.blue{background:var(--blue-soft);color:var(--blue)}
+  .feature h3{font-size:30px;margin:14px 0 12px}
+  .feature p{color:var(--ink-2)}
+  .metrics{display:flex;gap:28px;margin:22px 0;flex-wrap:wrap}
+  .metrics div b{display:block;font-family:Fraunces,serif;font-size:30px;color:var(--accent);line-height:1.1}
+  .metrics div span{font-size:13px;color:var(--muted)}
+  .links{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;font-weight:600}
+  .links a{text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:1px}
+  .links a:hover{color:var(--accent)}
+
+  /* grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s, box-shadow .15s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(22,32,46,.08)}
+  .card .thumb{height:190px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:14px}
+  .card .thumb img{max-width:100%;max-height:100%;object-fit:contain}
+  .card .body{padding:22px;display:flex;flex-direction:column;flex:1}
+  .card h3{font-size:21px;margin:10px 0 8px}
+  .card p{font-size:15px;color:var(--ink-2);flex:1}
+  .card .result{margin:16px 0 14px;font-size:14px;color:var(--ink)}
+  .card .result b{color:var(--accent);font-family:Fraunces,serif;font-size:20px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+  .about h2{font-size:clamp(30px,4vw,42px);margin-bottom:20px}
+  .about p{color:var(--ink-2);margin-bottom:16px}
+  .quote{font-family:Fraunces,serif;font-style:italic;font-size:24px;line-height:1.35;border-left:3px solid var(--accent);padding-left:20px;margin:26px 0;color:var(--ink)}
+  .skills h3{font-family:Inter,sans-serif;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:22px 0 10px}
+  .skills h3:first-child{margin-top:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+
+  .dark{background:var(--ink);color:#fff}
+  .dark h2{color:#fff}
+  .contact{text-align:center;padding:84px 0}
+  .contact h2{font-size:clamp(32px,4.5vw,48px);max-width:760px;margin:0 auto}
+  .contact p{color:#c4ccd6;max-width:600px;margin:18px auto 30px}
+  .contact .btn{border-color:#fff;color:#fff}
+  .contact .btn.primary{background:var(--accent);border-color:var(--accent)}
+  .contact .btn:hover{background:#fff;color:var(--ink)}
+  footer{font-size:13px;color:#8b95a3;padding:22px 0;border-top:1px solid #2a3647;text-align:center}
+
+  @media (max-width:900px){
+    nav ul{display:none}
+    .feature,.about{grid-template-columns:1fr}
+    .feature .img{border-right:0;border-bottom:1px solid var(--line)}
+    .grid{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){border-left:0;padding-left:8px}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  }
+  @media (max-width:600px){
+    .grid{grid-template-columns:1fr}
+    header.hero{padding:56px 0 40px}
+    .feature .body{padding:26px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">Claudia Barahona<span>.</span></a>
+    <ul>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="https://github.com/ClauBCh/Git">GitHub</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Ciencia de datos · Comunicación estratégica</span>
+    <h1>Del dato a la decisión: <em>comunicación basada en datos.</em></h1>
+    <p class="lead">Soy Claudia Barahona Chang, publicista con más de 20 años en comunicación estratégica y fundadora de C&amp;C Comunicaciones. Uso machine learning para entender audiencias, territorios y comportamientos, y transformar números en mensajes que funcionan.</p>
+    <div class="cta">
+      <a class="btn primary" href="#proyectos">Ver proyectos</a>
+      <a class="btn ghost" href="https://github.com/ClauBCh/Git">Código en GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/claudia-barahona-chang-29076a26">LinkedIn</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>10</b><span>proyectos de datos publicados</span></div>
+      <div class="stat"><b>15</b><span>notebooks reproducibles en Colab</span></div>
+      <div class="stat"><b>4</b><span>elecciones chilenas analizadas</span></div>
+      <div class="stat"><b>20+</b><span>años en comunicación</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Proyectos destacados</h2>
+      <p>Problemas reales, de punta a punta: limpieza, análisis exploratorio, modelado, optimización e interpretación de resultados.</p>
+    </div>
+
+    <article class="feature">
+      <div class="img"><img src="img/retail_roc.jpg" alt="Curva ROC del modelo XGBoost con AUC 0.99" loading="lazy"></div>
+      <div class="body">
+        <span class="tag">Clasificación</span><span class="tag blue">Retail</span>
+        <h3>¿Esta venta será rentable?</h3>
+        <p>Modelo que anticipa si una venta de una tienda retail generará ganancia o pérdida según el descuento, la categoría, el segmento de cliente y la región. Comparé 7 algoritmos y el ganador fue XGBoost. El hallazgo para el negocio: el <strong>descuento</strong> es lo que más pesa en la rentabilidad.</p>
+        <div class="metrics">
+          <div><b>94,4%</b><span>exactitud</span></div>
+          <div><b>0,99</b><span>ROC-AUC</span></div>
+          <div><b>0,92</b><span>F1 macro</span></div>
+        </div>
+        <div class="links">
+          <a href="https://github.com/ClauBCh/Git/tree/main/proyectos/proyecto-1-retail">Ver proyecto</a>
+          <a href="https://colab.research.google.com/github/ClauBCh/Git/blob/main/proyectos/proyecto-1-retail/notebooks/clasificacion_rentabilidad_arboles.ipynb">Abrir en Colab</a>
+          <a href="https://github.com/ClauBCh/Git/blob/main/proyectos/proyecto-1-retail/presentation/presentacion_arboles.pdf">Presentación</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="img"><img src="img/elecciones.jpg" alt="Votos por coalición en la elección de alcaldes 2024" loading="lazy"></div>
+      <div class="body">
+        <span class="tag">Datos públicos</span><span class="tag blue">Chile 2024</span>
+        <h3>Elecciones 2024: lo que dicen los datos del SERVEL</h3>
+        <p>Análisis exploratorio de cuatro elecciones (alcaldes, concejales, consejeros regionales y gobernadores), las primeras con voto obligatorio desde 2012. Además entrené un modelo para predecir la coalición ganadora en cada comuna. Conclusión: la geografía por sí sola no basta, porque el resultado depende de factores locales. Esa es la base para sumar datos socioeconómicos.</p>
+        <div class="metrics">
+          <div><b>4</b><span>elecciones analizadas</span></div>
+          <div><b>+32.000</b><span>registros electorales</span></div>
+          <div><b>7</b><span>modelos comparados</span></div>
+        </div>
+        <div class="links">
+          <a href="https://github.com/ClauBCh/Git/tree/main/proyectos/proyecto-2-elecciones-2024">Ver proyecto</a>
+          <a href="https://colab.research.google.com/github/ClauBCh/Git/blob/main/proyectos/proyecto-2-elecciones-2024/parte2_modelado_alcaldes.ipynb">Abrir en Colab</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="grid" style="margin-top:44px">
+      <article class="card">
+        <div class="thumb"><img src="img/prestamos.jpg" alt="Importancia de variables según SHAP" loading="lazy"></div>
+        <div class="body">
+          <span><span class="tag">Clasificación</span></span>
+          <h3>Aprobación de préstamos</h3>
+          <p>LightGBM optimizado y explicado con SHAP: el historial crediticio es el factor dominante.</p>
+          <div class="result"><b>85,4%</b> exactitud · F1 0,80</div>
+          <div class="links"><a href="https://github.com/ClauBCh/Git/tree/main/clasificacion/prestamos-lightgbm">Ver</a><a href="https://colab.research.google.com/github/ClauBCh/Git/blob/main/clasificacion/prestamos-lightgbm/prestamos_lightgbm.ipynb">Colab</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="img/costos.jpg" alt="Curvas ROC de modelos de costos médicos" loading="lazy"></div>
+        <div class="body">
+          <span><span class="tag">Clasificación</span></span>
+          <h3>Costos médicos altos</h3>
+          <p>Ocho modelos comparados con GridSearchCV y RandomizedSearchCV, priorizando no omitir casos de alto costo.</p>
+          <div class="result"><b>0,944</b> F1 · AUC 0,95</div>
+          <div class="links"><a href="https://github.com/ClauBCh/Git/tree/main/clasificacion/costos-medicos-optimizacion">Ver</a><a href="https://colab.research.google.com/github/ClauBCh/Git/blob/main/clasificacion/costos-medicos-optimizacion/costos_medicos_optimizacion.ipynb">Colab</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="img/viviendas.jpg" alt="Importancia de variables en el valor de viviendas" loading="lazy"></div>
+        <div class="body">
+          <span><span class="tag blue">Regresión</span></span>
+          <h3>Valor de viviendas en California</h3>
+          <p>Challenge técnico: 7 modelos, incluido SVR. LightGBM tuneado predice el valor mediano por distrito.</p>
+          <div class="result"><b>R² 0,85</b> · MAE USD 29.616</div>
+          <div class="links"><a href="https://github.com/ClauBCh/Git/tree/main/regresion/viviendas-california">Ver</a><a href="https://colab.research.google.com/github/ClauBCh/Git/blob/main/regresion/viviendas-california/viviendas_california_challenge.ipynb">Colab</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="img/vehiculos.jpg" alt="Precio real versus predicho de vehículos usados" loading="lazy"></div>
+        <div class="body">
+          <span><span class="tag blue">Regresión</span></span>
+          <h3>Precio de autos usados</h3>
+          <p>Más de 43 mil avisos de Craigslist limpiados y modelados; Random Forest optimizado.</p>
+          <div class="result"><b>R² 0,84</b> · RMSE USD 5.847</div>
+          <div class="links"><a href="https://github.com/ClauBCh/Git/tree/main/regresion/vehiculos-usados">Ver</a><a href="https://colab.research.google.com/github/ClauBCh/Git/blob/main/regresion/vehiculos-usados/vehiculos_usados.ipynb">Colab</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="img/churn.jpg" alt="Rotación de clientes según tipo de internet" loading="lazy"></div>
+        <div class="body">
+          <span><span class="tag">Análisis exploratorio</span></span>
+          <h3>Fuga de clientes en telecomunicaciones</h3>
+          <p>Quién se va y por qué: los clientes de fibra óptica y de planes más caros son los que más abandonan la compañía.</p>
+          <div class="result"><b>18,4%</b> de rotación en fibra óptica</div>
+          <div class="links"><a href="https://github.com/ClauBCh/Git/tree/main/examenes">Ver</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="img/vino.jpg" alt="Importancia de variables en la calidad del vino" loading="lazy"></div>
+        <div class="body">
+          <span><span class="tag">Clasificación</span></span>
+          <h3>Calidad del vino tinto</h3>
+          <p>Seis niveles de calidad a partir de la química del vino. El alcohol y los sulfatos son las variables que más influyen.</p>
+          <div class="result"><b>AUC 0,80</b> · 6 clases</div>
+          <div class="links"><a href="https://github.com/ClauBCh/Git/tree/main/clasificacion/calidad-vino">Ver</a><a href="https://colab.research.google.com/github/ClauBCh/Git/blob/main/clasificacion/calidad-vino/calidad_vino.ipynb">Colab</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi" style="border-top:1px solid var(--line)">
+  <div class="wrap about">
+    <div>
+      <h2>Sobre mí</h2>
+      <p>Llevo más de dos décadas en diseño gráfico, marketing digital, branding y comunicación política. Dirijo <a href="https://cycomunicaciones.com">C&amp;C Comunicaciones Estratégicas</a>, una agencia boutique en Santiago de Chile.</p>
+      <p>Llegué a la ciencia de datos con una pregunta práctica: ¿cómo dejamos de comunicar a ciegas? Hoy combino análisis de datos, machine learning y criterio comunicacional para que las campañas, las instituciones y las organizaciones decidan con evidencia.</p>
+      <p class="quote">"Un buen modelo no reemplaza un buen mensaje: le dice a quién, dónde y cuándo hablar."</p>
+      <p>Me formé en el Bootcamp de Data Science &amp; Machine Learning de Skillnest / SONDA, tengo la certificación de Talento Digital para Chile en diseño UX/UI y soy titulada de la Universidad de Santiago de Chile. También escribo columnas de opinión en El Ciudadano.</p>
+    </div>
+    <div class="skills">
+      <h3>Análisis y modelado</h3>
+      <div class="chips"><span>Python</span><span>pandas</span><span>NumPy</span><span>scikit-learn</span><span>XGBoost</span><span>LightGBM</span><span>SVM</span><span>SHAP</span></div>
+      <h3>Optimización y evaluación</h3>
+      <div class="chips"><span>GridSearchCV</span><span>RandomizedSearchCV</span><span>Optuna</span><span>Pipelines</span><span>ROC-AUC</span><span>F1</span><span>R² / MAE / RMSE</span></div>
+      <h3>Visualización</h3>
+      <div class="chips"><span>Matplotlib</span><span>Seaborn</span><span>Plotly</span><span>Storytelling con datos</span></div>
+      <h3>Comunicación</h3>
+      <div class="chips"><span>Estrategia</span><span>Branding</span><span>Marketing digital</span><span>Comunicación política</span><span>UX/UI</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="dark">
+  <div class="wrap contact">
+    <h2>¿Tu organización tiene datos y necesita contar algo con ellos?</h2>
+    <p>Conversemos sobre análisis de audiencias, datos electorales y territoriales, dashboards o estrategias de comunicación basadas en evidencia.</p>
+    <div class="cta" style="justify-content:center">
+      <a class="btn primary" href="https://www.linkedin.com/in/claudia-barahona-chang-29076a26">Escríbeme por LinkedIn</a>
+      <a class="btn" href="https://cycomunicaciones.com">C&amp;C Comunicaciones</a>
+      <a class="btn" href="https://github.com/ClauBCh">GitHub</a>
+    </div>
+  </div>
+  <footer>© 2026 Claudia Barahona Chang · Santiago, Chile</footer>
+</section>
+
+</body>
+</html>

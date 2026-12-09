@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Credenciales (nunca subir)
+kaggle.json
+.env
+*.key
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
