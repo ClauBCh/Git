@@ -5,7 +5,7 @@ Incluye análisis exploratorio, clasificación, regresión y optimización de hi
 
 Soy publicista con más de 20 años de experiencia en comunicación estratégica y fundadora de [C&C Comunicaciones Estratégicas](https://cycomunicaciones.com), donde integro la ciencia de datos bajo el enfoque **"Comunicación basada en datos"**.
 
-🌐 **Sitio del portafolio:** [claubch.github.io/Git](https://claubch.github.io/Git/)
+🌐 **Sitio de ciencia de datos:** [claubch.github.io/Git](https://claubch.github.io/Git/) · **Portafolio completo (sitios web, diseño, UX/UI):** [claubch.github.io/portafolio](https://claubch.github.io/portafolio/)
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
