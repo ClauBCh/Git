@@ -5,6 +5,8 @@ Incluye análisis exploratorio, clasificación, regresión y optimización de hi
 
 Soy publicista con más de 20 años de experiencia en comunicación estratégica y fundadora de [C&C Comunicaciones Estratégicas](https://cycomunicaciones.com), donde integro la ciencia de datos bajo el enfoque **"Comunicación basada en datos"**.
 
+🌐 **Sitio del portafolio:** [claubch.github.io/Git](https://claubch.github.io/Git/)
+
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
@@ -20,6 +22,11 @@ Soy publicista con más de 20 años de experiencia en comunicación estratégica
 |---|---|---|---|---|
 | [**Proyecto 1 — Rentabilidad en retail**](proyectos/proyecto-1-retail) | Clasificación binaria: ¿la venta será rentable? (Superstore) | XGBoost | F1_macro 0.917 · ROC-AUC 0.99 | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ClauBCh/Git/blob/main/proyectos/proyecto-1-retail/notebooks/clasificacion_rentabilidad_arboles.ipynb) |
 | [**Proyecto 2 — Elecciones Chile 2024**](proyectos/proyecto-2-elecciones-2024) | EDA de 4 elecciones SERVEL + clasificación de la coalición ganadora por comuna | XGBoost | F1_macro 0.39 (3 clases) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ClauBCh/Git/blob/main/proyectos/proyecto-2-elecciones-2024/parte2_modelado_alcaldes.ipynb) |
+
+
+| ¿Venta rentable? — XGBoost (AUC 0.99) | Préstamos — interpretabilidad con SHAP | Autos usados — real vs. predicho (R² 0.84) |
+|---|---|---|
+| ![](proyectos/proyecto-1-retail/reports/curva_roc.png) | ![](clasificacion/prestamos-lightgbm/img/shap_importancia.png) | ![](regresion/vehiculos-usados/img/real_vs_predicho.png) |
 
 ## 🔵 Clasificación
 
@@ -55,6 +62,7 @@ Soy publicista con más de 20 años de experiencia en comunicación estratégica
 ├── clasificacion/                  # un proyecto por carpeta, con su README
 ├── regresion/
 ├── examenes/
+├── docs/                           # sitio web del portafolio (GitHub Pages)
 ├── requirements.txt
 └── LICENSE
 ```

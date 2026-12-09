@@ -18,5 +18,10 @@ Competencia tipo Kaggle: predecir el valor mediano de las viviendas de cada dist
 
 **Hiperparámetros finales:** `learning_rate=0.1`, `max_depth=-1`, `n_estimators=200`, `num_leaves=31`
 
+## Visualizaciones
+| Distribución del valor de las viviendas | Importancia de variables (LightGBM) |
+|---|---|
+| ![](img/distribucion_target.png) | ![](img/importancia_variables.png) |
+
 ## Autora
 **Claudia Barahona Chang** — Bootcamp Data Science & Machine Learning, Skillnest / SONDA (2026)

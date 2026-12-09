@@ -26,5 +26,10 @@ Pipeline completo de clasificación para predecir si un solicitante será aproba
 
 **Hallazgo clave:** `Credit_History` es la variable dominante según SHAP (0.42), muy por sobre `LoanAmount` e `ApplicantIncome` (0.10 cada una).
 
+## Interpretabilidad con SHAP
+| Importancia media (SHAP) | Impacto por observación |
+|---|---|
+| ![](img/shap_importancia.png) | ![](img/shap_beeswarm.png) |
+
 ## Autora
 **Claudia Barahona Chang** — Bootcamp Data Science & Machine Learning, Skillnest / SONDA (2026)

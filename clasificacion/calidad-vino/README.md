@@ -43,6 +43,11 @@ en una escala de calidad del 3 al 8.
 2. Ejecutar todas las celdas en orden (Ctrl+F9)
 3. El dataset se descarga automáticamente con kagglehub
 
+## Visualizaciones
+| Correlación con la calidad | Importancia de variables |
+|---|---|
+| ![](img/correlacion_calidad.png) | ![](img/importancia_variables.png) |
+
 ## Autora
 **Claudia Barahona Chang**  
 Bootcamp Data Science — SkillNest/SONDA  

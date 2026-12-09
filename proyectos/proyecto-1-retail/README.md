@@ -27,7 +27,9 @@ Análisis exploratorio, preprocesamiento y benchmarking de modelos de machine le
 
 **Variable clave:** `Discount` es el predictor más importante de la rentabilidad.
 
-![Curva ROC](reports/curva_roc.png)
+| Curva ROC | Matriz de confusión |
+|---|---|
+| ![Curva ROC](reports/curva_roc.png) | ![Matriz de confusión](img/matriz_confusion.png) |
 
 ## Cómo ejecutar
 1. Abrir el notebook con el botón *Open in Colab*.

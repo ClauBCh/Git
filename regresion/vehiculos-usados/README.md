@@ -17,5 +17,10 @@ Implementación y evaluación de modelos de regresión para predecir el precio d
 - ✅ **Random Forest optimizado:** R² = 0.845 · RMSE = $5.847
 - Variables más correlacionadas con el precio: `cylinders` (0.34), `year` (0.32), `odometer` (−0.19)
 
+## Visualizaciones
+| Precio real vs. predicho | Comparación de modelos |
+|---|---|
+| ![](img/real_vs_predicho.png) | ![](img/comparacion_modelos.png) |
+
 ## Autora
 **Claudia Barahona Chang** — Bootcamp Data Science & Machine Learning, Skillnest / SONDA (2026)

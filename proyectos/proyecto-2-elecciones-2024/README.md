@@ -62,6 +62,11 @@ Se predijo la coalición ganadora (Derecha / Izquierda / Independientes) por com
 
 Los archivos `.xlsx` se descargan desde la sección de resultados electorales de [servel.cl](https://www.servel.cl). Los notebooks los leen desde Google Drive (`/content/drive/MyDrive/Colab Notebooks/`), así que para ejecutarlos hay que subir ahí los archivos (por ejemplo, `2024_10_Alcaldes_Datos_Eleccion.xlsx`) o ajustar la ruta.
 
+## Visualizaciones
+| Votos por coalición — Alcaldes 2024 | Matriz de confusión del modelo |
+|---|---|
+| ![](img/votos_por_coalicion.png) | ![](img/matriz_confusion.png) |
+
 ## Autora
 **Claudia Barahona Chang**
 Fundadora — C&C Comunicaciones Estratégicas SpA

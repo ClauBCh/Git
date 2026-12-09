@@ -25,5 +25,10 @@ Pipeline de clasificación para predecir si una persona tendrá costos médicos 
 
 En seguros médicos importa minimizar los falsos negativos; por eso la Regresión Logística (11 FN) es la alternativa más conservadora. La variable más importante es `age`, seguida de `smoker`.
 
+## Visualizaciones
+| Curvas ROC de los modelos optimizados | Importancia de variables (Random Forest) |
+|---|---|
+| ![](img/curva_roc.png) | ![](img/importancia_variables.png) |
+
 ## Autora
 **Claudia Barahona Chang** — Bootcamp Data Science & Machine Learning, Skillnest / SONDA (2026)
